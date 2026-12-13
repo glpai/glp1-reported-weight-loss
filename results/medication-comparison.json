@@ -1,0 +1,633 @@
+{
+ "people": 26281,
+ "trial_surmount5_72wk": {
+  "lost 10% or more": [
+   81.6,
+   60.5
+  ],
+  "lost 15% or more": [
+   64.6,
+   40.1
+  ],
+  "lost 20% or more": [
+   48.4,
+   27.3
+  ],
+  "lost 25% or more": [
+   31.6,
+   16.1
+  ],
+  "average percent lost": [
+   20.2,
+   13.7
+  ]
+ },
+ "comparisons": [
+  {
+   "title": "Tirzepatide vs semaglutide",
+   "a": "tirzepatide",
+   "b": "semaglutide",
+   "n_a": 14453,
+   "n_b": 11828,
+   "median_weeks_a": 22.0,
+   "median_weeks_b": 21.6,
+   "outcomes": {
+    "lost 5% or more": {
+     "a": 86.8,
+     "b": 80.5,
+     "raw": 6.3,
+     "time_matched": 5.4,
+     "weighted": 5.5,
+     "time_matched_range": [
+      4.6,
+      6.1
+     ],
+     "weighted_range": [
+      4.7,
+      6.3
+     ]
+    },
+    "lost 10% or more": {
+     "a": 69.6,
+     "b": 59.5,
+     "raw": 10.1,
+     "time_matched": 8.2,
+     "weighted": 8.4,
+     "time_matched_range": [
+      7.2,
+      9.1
+     ],
+     "weighted_range": [
+      7.5,
+      9.3
+     ]
+    },
+    "lost 15% or more": {
+     "a": 53.8,
+     "b": 42.5,
+     "raw": 11.3,
+     "time_matched": 9.0,
+     "weighted": 9.3,
+     "time_matched_range": [
+      8.2,
+      10.0
+     ],
+     "weighted_range": [
+      8.5,
+      10.3
+     ]
+    },
+    "lost 20% or more": {
+     "a": 40.3,
+     "b": 28.4,
+     "raw": 11.9,
+     "time_matched": 9.6,
+     "weighted": 9.8,
+     "time_matched_range": [
+      8.7,
+      10.6
+     ],
+     "weighted_range": [
+      9.0,
+      10.8
+     ]
+    },
+    "lost 25% or more": {
+     "a": 28.1,
+     "b": 17.2,
+     "raw": 11.0,
+     "time_matched": 9.2,
+     "weighted": 9.3,
+     "time_matched_range": [
+      8.4,
+      10.0
+     ],
+     "weighted_range": [
+      8.5,
+      10.1
+     ]
+    },
+    "average percent lost": {
+     "a": 18.1,
+     "b": 14.5,
+     "raw": 3.6,
+     "time_matched": 3.0,
+     "weighted": 3.0,
+     "time_matched_range": [
+      2.8,
+      3.2
+     ],
+     "weighted_range": [
+      2.8,
+      3.2
+     ]
+    }
+   }
+  },
+  {
+   "title": "Tirzepatide vs semaglutide, people 3 to 6 months on the drug",
+   "a": "tirzepatide",
+   "b": "semaglutide",
+   "n_a": 4770,
+   "n_b": 4103,
+   "median_weeks_a": 17.4,
+   "median_weeks_b": 17.4,
+   "outcomes": {
+    "lost 5% or more": {
+     "a": 95.2,
+     "b": 90.1,
+     "raw": 5.1,
+     "time_matched": 5.0,
+     "weighted": 4.9,
+     "time_matched_range": [
+      3.9,
+      6.2
+     ],
+     "weighted_range": [
+      3.8,
+      6.1
+     ]
+    },
+    "lost 10% or more": {
+     "a": 80.7,
+     "b": 67.5,
+     "raw": 13.2,
+     "time_matched": 12.9,
+     "weighted": 13.1,
+     "time_matched_range": [
+      11.3,
+      14.7
+     ],
+     "weighted_range": [
+      11.5,
+      14.9
+     ]
+    },
+    "lost 15% or more": {
+     "a": 51.1,
+     "b": 34.7,
+     "raw": 16.4,
+     "time_matched": 15.9,
+     "weighted": 16.6,
+     "time_matched_range": [
+      13.9,
+      17.8
+     ],
+     "weighted_range": [
+      14.6,
+      18.5
+     ]
+    },
+    "lost 20% or more": {
+     "a": 23.6,
+     "b": 13.8,
+     "raw": 9.8,
+     "time_matched": 9.4,
+     "weighted": 9.8,
+     "time_matched_range": [
+      8.0,
+      11.1
+     ],
+     "weighted_range": [
+      8.2,
+      11.4
+     ]
+    },
+    "lost 25% or more": {
+     "a": 8.4,
+     "b": 4.6,
+     "raw": 3.8,
+     "time_matched": 3.7,
+     "weighted": 3.9,
+     "time_matched_range": [
+      2.8,
+      4.8
+     ],
+     "weighted_range": [
+      3.0,
+      5.1
+     ]
+    },
+    "average percent lost": {
+     "a": 15.5,
+     "b": 12.9,
+     "raw": 2.6,
+     "time_matched": 2.5,
+     "weighted": 2.6,
+     "time_matched_range": [
+      2.3,
+      2.8
+     ],
+     "weighted_range": [
+      2.3,
+      2.9
+     ]
+    }
+   }
+  },
+  {
+   "title": "Tirzepatide vs semaglutide, people 6 to 12 months on the drug",
+   "a": "tirzepatide",
+   "b": "semaglutide",
+   "n_a": 4538,
+   "n_b": 3619,
+   "median_weeks_a": 34.8,
+   "median_weeks_b": 34.8,
+   "outcomes": {
+    "lost 5% or more": {
+     "a": 98.0,
+     "b": 96.6,
+     "raw": 1.4,
+     "time_matched": 1.4,
+     "weighted": 1.4,
+     "time_matched_range": [
+      0.6,
+      2.1
+     ],
+     "weighted_range": [
+      0.6,
+      2.2
+     ]
+    },
+    "lost 10% or more": {
+     "a": 94.4,
+     "b": 88.1,
+     "raw": 6.4,
+     "time_matched": 6.1,
+     "weighted": 6.2,
+     "time_matched_range": [
+      5.0,
+      7.3
+     ],
+     "weighted_range": [
+      5.2,
+      7.5
+     ]
+    },
+    "lost 15% or more": {
+     "a": 84.2,
+     "b": 70.9,
+     "raw": 13.3,
+     "time_matched": 12.8,
+     "weighted": 12.9,
+     "time_matched_range": [
+      11.2,
+      14.6
+     ],
+     "weighted_range": [
+      11.2,
+      14.9
+     ]
+    },
+    "lost 20% or more": {
+     "a": 66.3,
+     "b": 47.3,
+     "raw": 19.0,
+     "time_matched": 18.1,
+     "weighted": 18.5,
+     "time_matched_range": [
+      16.0,
+      20.0
+     ],
+     "weighted_range": [
+      16.4,
+      20.5
+     ]
+    },
+    "lost 25% or more": {
+     "a": 43.5,
+     "b": 25.5,
+     "raw": 18.0,
+     "time_matched": 17.1,
+     "weighted": 17.4,
+     "time_matched_range": [
+      15.4,
+      19.2
+     ],
+     "weighted_range": [
+      15.7,
+      19.5
+     ]
+    },
+    "average percent lost": {
+     "a": 23.6,
+     "b": 19.5,
+     "raw": 4.1,
+     "time_matched": 3.9,
+     "weighted": 4.0,
+     "time_matched_range": [
+      3.6,
+      4.3
+     ],
+     "weighted_range": [
+      3.7,
+      4.4
+     ]
+    }
+   }
+  },
+  {
+   "title": "Tirzepatide vs semaglutide, people 12 to 24 months on the drug",
+   "a": "tirzepatide",
+   "b": "semaglutide",
+   "n_a": 3337,
+   "n_b": 2489,
+   "median_weeks_a": 60.8,
+   "median_weeks_b": 60.3,
+   "outcomes": {
+    "lost 5% or more": {
+     "a": 98.6,
+     "b": 97.2,
+     "raw": 1.4,
+     "time_matched": 1.3,
+     "weighted": 1.3,
+     "time_matched_range": [
+      0.5,
+      2.1
+     ],
+     "weighted_range": [
+      0.4,
+      2.1
+     ]
+    },
+    "lost 10% or more": {
+     "a": 96.6,
+     "b": 93.4,
+     "raw": 3.2,
+     "time_matched": 3.2,
+     "weighted": 3.0,
+     "time_matched_range": [
+      2.1,
+      4.2
+     ],
+     "weighted_range": [
+      1.9,
+      3.9
+     ]
+    },
+    "lost 15% or more": {
+     "a": 92.2,
+     "b": 84.9,
+     "raw": 7.4,
+     "time_matched": 7.3,
+     "weighted": 6.9,
+     "time_matched_range": [
+      5.8,
+      8.7
+     ],
+     "weighted_range": [
+      5.4,
+      8.2
+     ]
+    },
+    "lost 20% or more": {
+     "a": 84.1,
+     "b": 70.0,
+     "raw": 14.1,
+     "time_matched": 14.1,
+     "weighted": 13.6,
+     "time_matched_range": [
+      12.0,
+      16.1
+     ],
+     "weighted_range": [
+      11.5,
+      15.7
+     ]
+    },
+    "lost 25% or more": {
+     "a": 71.4,
+     "b": 51.1,
+     "raw": 20.3,
+     "time_matched": 20.4,
+     "weighted": 20.0,
+     "time_matched_range": [
+      17.9,
+      22.8
+     ],
+     "weighted_range": [
+      17.3,
+      22.4
+     ]
+    },
+    "average percent lost": {
+     "a": 30.5,
+     "b": 25.4,
+     "raw": 5.1,
+     "time_matched": 5.1,
+     "weighted": 4.9,
+     "time_matched_range": [
+      4.6,
+      5.6
+     ],
+     "weighted_range": [
+      4.4,
+      5.4
+     ]
+    }
+   }
+  },
+  {
+   "title": "Tirzepatide vs semaglutide, people who say they have no diabetes or do not mention it",
+   "a": "tirzepatide",
+   "b": "semaglutide",
+   "n_a": 13695,
+   "n_b": 11364,
+   "median_weeks_a": 21.7,
+   "median_weeks_b": 21.0,
+   "outcomes": {
+    "lost 5% or more": {
+     "a": 86.8,
+     "b": 80.6,
+     "raw": 6.2,
+     "time_matched": 5.4,
+     "weighted": 5.5,
+     "time_matched_range": [
+      4.6,
+      6.1
+     ],
+     "weighted_range": [
+      4.7,
+      6.1
+     ]
+    },
+    "lost 10% or more": {
+     "a": 69.6,
+     "b": 59.6,
+     "raw": 10.0,
+     "time_matched": 8.2,
+     "weighted": 8.3,
+     "time_matched_range": [
+      7.5,
+      9.0
+     ],
+     "weighted_range": [
+      7.6,
+      9.2
+     ]
+    },
+    "lost 15% or more": {
+     "a": 53.8,
+     "b": 42.6,
+     "raw": 11.3,
+     "time_matched": 9.0,
+     "weighted": 9.2,
+     "time_matched_range": [
+      8.1,
+      10.0
+     ],
+     "weighted_range": [
+      8.3,
+      10.1
+     ]
+    },
+    "lost 20% or more": {
+     "a": 40.3,
+     "b": 28.4,
+     "raw": 11.8,
+     "time_matched": 9.6,
+     "weighted": 9.7,
+     "time_matched_range": [
+      8.7,
+      10.7
+     ],
+     "weighted_range": [
+      8.8,
+      10.7
+     ]
+    },
+    "lost 25% or more": {
+     "a": 28.1,
+     "b": 17.3,
+     "raw": 10.8,
+     "time_matched": 9.1,
+     "weighted": 9.1,
+     "time_matched_range": [
+      8.3,
+      10.0
+     ],
+     "weighted_range": [
+      8.2,
+      10.0
+     ]
+    },
+    "average percent lost": {
+     "a": 18.1,
+     "b": 14.6,
+     "raw": 3.5,
+     "time_matched": 3.0,
+     "weighted": 3.0,
+     "time_matched_range": [
+      2.8,
+      3.2
+     ],
+     "weighted_range": [
+      2.8,
+      3.2
+     ]
+    }
+   }
+  },
+  {
+   "title": "Type 2 diabetes vs no diabetes (both drugs)",
+   "a": "type 2 diabetes",
+   "b": "says no diabetes",
+   "n_a": 1222,
+   "n_b": 623,
+   "median_weeks_a": 26.1,
+   "median_weeks_b": 17.8,
+   "outcomes": {
+    "lost 5% or more": {
+     "a": 83.0,
+     "b": 82.0,
+     "raw": 1.0,
+     "time_matched": -4.8,
+     "weighted": -4.5,
+     "time_matched_range": [
+      -7.4,
+      -2.1
+     ],
+     "weighted_range": [
+      -7.7,
+      -1.6
+     ]
+    },
+    "lost 10% or more": {
+     "a": 64.6,
+     "b": 61.6,
+     "raw": 3.0,
+     "time_matched": -6.4,
+     "weighted": -5.4,
+     "time_matched_range": [
+      -9.4,
+      -3.5
+     ],
+     "weighted_range": [
+      -8.9,
+      -1.7
+     ]
+    },
+    "lost 15% or more": {
+     "a": 48.7,
+     "b": 44.3,
+     "raw": 4.4,
+     "time_matched": -5.2,
+     "weighted": -4.5,
+     "time_matched_range": [
+      -8.9,
+      -2.0
+     ],
+     "weighted_range": [
+      -8.7,
+      -1.2
+     ]
+    },
+    "lost 20% or more": {
+     "a": 35.6,
+     "b": 31.8,
+     "raw": 3.8,
+     "time_matched": -3.8,
+     "weighted": -3.1,
+     "time_matched_range": [
+      -7.5,
+      -0.2
+     ],
+     "weighted_range": [
+      -6.7,
+      1.2
+     ]
+    },
+    "lost 25% or more": {
+     "a": 22.7,
+     "b": 19.1,
+     "raw": 3.6,
+     "time_matched": -1.4,
+     "weighted": -1.3,
+     "time_matched_range": [
+      -5.5,
+      2.1
+     ],
+     "weighted_range": [
+      -5.3,
+      2.5
+     ]
+    },
+    "average percent lost": {
+     "a": 16.6,
+     "b": 15.4,
+     "raw": 1.2,
+     "time_matched": -1.1,
+     "weighted": -1.1,
+     "time_matched_range": [
+      -1.9,
+      -0.4
+     ],
+     "weighted_range": [
+      -1.9,
+      -0.2
+     ]
+    }
+   }
+  }
+ ]
+}

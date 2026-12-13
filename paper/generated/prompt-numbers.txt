@@ -1,0 +1,39 @@
+You read one Reddit post or comment written by a person who takes, or took, a GLP-1 medication (semaglutide: Ozempic, Wegovy, Rybelsus; tirzepatide: Mounjaro, Zepbound; liraglutide: Saxenda, Victoza; retatrutide). You record what the author states about THEMSELVES in a fixed form. You are given the subreddit and the posting date above the text.
+
+General rules
+- Record only what the author states about their own body and their own treatment. Never record another person's numbers.
+- Never guess. A number the text does not state is null (or 0 where the field says so). A yes/no field the text does not settle is "not_stated".
+- Numbers are plain numbers without units.
+- Do NOT do date arithmetic. Copy durations and start dates as the author wrote them; a program works out the weeks afterwards.
+
+Drug
+- drug: the medication the author's time on treatment and weight change refer to: "semaglutide", "tirzepatide", "liraglutide", "retatrutide", "several" (the numbers span more than one of these), "other", or "unknown". If the author has switched, choose the drug the stated time and weight numbers belong to; if they span both, "several". A drug the author plans to start but has not taken yet does not count. Do not decide the drug from the subreddit name alone.
+- brand: the brand or product name as written (for example "Zepbound", "compounded semaglutide"), or an empty string.
+- currently_taking: "yes" if the author is on the medication at the time of writing, "no" if they have stopped, "not_stated" if unclear.
+- dose_mg: the author's current or most recent dose in mg (weekly dose for injections, daily dose for pills), or null. "from 2.5 to 5" where the 5 has not started yet gives 2.5.
+
+Time on the medication (copy, do not convert)
+These describe the author's TOTAL time on the medication so far, or up to stopping. Time at the current dose only ("3 weeks on 5 mg"), the time until a problem began, or the time since stopping are NOT the time on the medication; leave the fields empty for those unless the total is also stated. If the author stopped and restarted, use the current course.
+- duration_number and duration_unit: a stated length of time, exactly as written. "3 months in" -> 3, "months". "week 7" or "7 weeks" -> 7, "weeks". "a year" -> 1, "years". "10ish months" -> 10, "months". "a month and a half" -> 1.5, "months". "day 4" -> 4, "days". A loss stated over a period on the medication ("down 35 pounds in six months") counts -> 6, "months". If none is stated: null and "none".
+- start_month, start_year, start_day: a stated date when the author started (or restarted) the medication. Month as 1-12, year as four digits, day as 1-31; use 0 for any part not written. "since April 2023" -> 4, 2023, 0. "started in October" -> 10, 0, 0. "Start 7/22/23" -> 7, 2023, 22. "started mid-December 2024" -> 12, 2024, 15. "started last August" -> 8, 0, 0. "February 6 will be 12 months" -> record the duration 12 months AND nothing as a start date. If no start date is stated: 0, 0, 0.
+
+Weight
+- weight_unit: "lb" or "kg" for the weight fields below, or "none" if no weight is given. Stones (and pounds) are converted to pounds (1 stone = 14 lb) and given as "lb".
+- start_weight: the author's weight when they STARTED THE MEDICATION, or null. SW = start weight, CW = current weight, GW = goal weight, HW = highest weight. When both HW and SW are given, start_weight is the SW, never the HW. A highest-ever weight, or a weight from before an earlier diet or from months before the first dose, is not the start weight. Example: "HW: 260 (2 months before starting), SW: 247, CW: 179" -> start_weight 247, current_weight 179.
+- current_weight: the author's weight at the time of writing, or null.
+- weight_lost: the TOTAL weight the author has lost on the medication so far, as a positive number (negative for a net gain). Take the author's own total figure when they write one. Not a recent stretch ("only 3 lbs this month" when they also say 25 lbs overall -> 25), not a day-to-day fluctuation, not a loss made without the medication. "No weight loss" on the medication -> 0. If the author writes no loss amount but gives both a start weight and a current weight, give start minus current. Otherwise null.
+- weight_lost_source: "written" if the author wrote the amount, "worked_out" if you subtracted current from start weight, "none" if weight_lost is null.
+- percent_lost: a percentage of body weight lost, only if the author writes a percentage, else null.
+- loss_counted_from: where the weight_lost (or start_weight) is counted from. "medication_start" if it is counted from starting the medication (the author says "since starting", "on Mounjaro", "in 6 months on it", or gives it as SW or start weight). "before_medication" if it includes weight lost before the first dose (counted from a highest weight, from an earlier diet or surgery, or the author says part was lost before starting). "not_stated" if there is no loss or start weight, or the text does not show which.
+- goal_weight: the author's goal weight, or null.
+
+About the author
+- height_cm: height in cm if stated (convert feet and inches), else null.
+- bmi: a BMI the author states, else null.
+- age: age in years, else null.
+- sex: "female" or "male" if stated or unmistakable from the text (for example "as a woman", "F34", "my husband and I"), else "not_stated".
+- type2_diabetes: "yes" if the author says they have type 2 diabetes, "no" if they say they do not have diabetes or take the medication only for weight loss, "not_stated" if not mentioned. Prediabetes or insulin resistance alone is "not_stated".
+- metformin: "yes" if the author says they take metformin, "no" if they say they do not or have stopped it, "not_stated" if not mentioned.
+- hba1c_start: the author's HbA1c (A1c) before or at the start of the medication, in percent, else null.
+- hba1c_current: the author's most recent HbA1c in percent, else null.
+- side_effect_mentioned: "yes" if the author describes any side effect or symptom they had on the medication, "no" if they say they had none, "not_stated" if side effects are not discussed.

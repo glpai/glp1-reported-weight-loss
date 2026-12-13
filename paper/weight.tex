@@ -1,0 +1,228 @@
+% Every number, table body and figure series is in generated/, written by scripts/paper-build.py.
+% Do not type a result into this file: add it to the generator and use its macro.
+\input{preamble}
+
+\begin{document}
+\paperhead{Faster than the clinical trials: self-reported weight loss on semaglutide and tirzepatide, drawn from 23 million posts and comments in online communities}{Preprint, not peer reviewed. 13 December 2026.}
+
+\begin{abstract}
+\noindent\textbf{Background.} People taking semaglutide or tirzepatide compare their progress with weight-loss figures shared in online communities. It is not known how those figures relate to trial results at the same point in treatment, or whether such posts can recover the difference between the two medications.
+\textbf{Methods.} We collected \downloadedAll{} posts and comments from 13 weight-loss and GLP-1 communities on Reddit (May 2019--October 2026). Keyword rules and a large language model identified items in which authors described their own use; a further model pass recorded the medication, time on treatment and weight figures. People who post are not a random sample of people on treatment, so we report what is posted and do not estimate effectiveness. Reported loss was set against registration-trial means month by month, and the two medications were compared at matched time on treatment.
+\textbf{Results.} \pacePosts{} items from \pacePeople{} people stated both a percentage of body weight lost and a time on treatment. Median reported loss exceeded the trial mean at every month: at 12 months, \paceSemaTwelve\% against \trialSemaTwelve\% for semaglutide and \paceTirzTwelve\% against \trialTirzTwelve\% for tirzepatide; \aboveSemaTwelve\% and \aboveTirzTwelve\% of posters were above the trial mean, and \underFiveSema\% and \underFiveTirz\% reported a loss below 5\%. Among people 12 to 24 months into treatment, tirzepatide posters reported a mean loss \cmpLongGap{} percentage points greater than semaglutide posters (\cmpLongLow{} to \cmpLongHigh), against 6.5 points (4.9 to 8.1) in a head-to-head trial.
+\textbf{Conclusions.} People who post their weight loss report more than trial participants lost at every stage of treatment, most plausibly because those with better results are more likely to share them. Posted figures should not be read as the typical course of treatment. The difference in mean weight loss between the two medications, however, was close to that measured in a randomized trial.
+\end{abstract}
+
+\section{Introduction}
+
+Semaglutide and tirzepatide are widely used for weight management. People taking them post their results in large online communities, and other people on treatment read those posts and measure themselves against them. The registration trials, STEP~1 \cite{step1} and SURMOUNT-1 \cite{surmount1}, report the average course of weight over time, but a reader of a community sees individual figures, each chosen by its author for sharing.
+
+Posts from these communities have been used to study the side effects of these medications and to estimate treatment effects \cite{sehgal2026,dhawan2024}. How posted weight loss relates to time on treatment, and to trial results at the same time point, has not been described. The question matters for two reasons. For people on treatment, posted figures act as an informal benchmark, and a benchmark drawn from those who choose to share may be far from the typical course. For researchers, it is unclear which quantities in such data can be trusted: the level of weight loss, the difference between medications, or neither.
+
+We collected posts and comments from 13 communities over seven years, identified those in which authors described their own use, and extracted the medication, the time on treatment and the weight figures from each. We then (i) compared reported weight loss with registration-trial means month by month, and (ii) compared the two medications at matched time on treatment, against a head-to-head trial \cite{surmount5}.
+
+\section{Methods}
+
+\subsection{Data}
+
+We obtained all submissions and comments from 13 subreddits from the Arctic Shift archive of Reddit, an extension of Pushshift \cite{baumgartner2020}, for May 2019 to October 2026: seven communities for these medications and six general weight-loss communities (listed in the Supplement). The download held \fileRows{} rows, of which \crossposts{} were cross-posts made in other communities and were set aside, leaving \downloadedAll.
+
+\subsection{Rule filter}
+
+To select items that mention the medications, we applied the inclusion rules of Sehgal et al.\ \cite{sehgal2026} without change: the text contains one of 69 spellings of semaglutide or tirzepatide products; it has at least ten words and a space in the first 2{,}048 characters; at least half of its characters are letters; it is not deleted or removed; and the author name does not contain ``bot''. Re-applying the rules to every downloaded row reproduced the stored result for all rows.
+
+\subsection{Own-use classification}
+
+Each retained item was classified as own use or not with the prompt published by the same authors, used verbatim, with Claude Haiku 5.5 (Anthropic) as the model. An item was counted as own use when the model answered that the author was currently taking, or had previously taken, the medication. \unparsedOwn{} items returned no usable answer and were excluded.
+
+\subsection{Time on treatment and weight}
+
+A second prompt, written for this study, recorded for each own-use item the medication the figures refer to, the dose, any stated duration of treatment or start date, start and current weight, weight lost, and whether the loss was counted from the start of the medication. Durations and dates were copied as written and converted to weeks in code, using the posting date; the model performed no date arithmetic. Percentage of body weight lost was taken as stated, or computed from the weight lost and start weight in the same item. In an extended sample we also used a start weight from the same item (current weight plus loss) or from another item by the same author, the latter only when all of that author's stated start weights agreed within 8\%. The extended sample serves as a sensitivity analysis for the monthly comparison and is the sample used for the subgroup table and the comparison of medications.
+
+\subsection{Validation}
+
+Validation items were drawn at random from items posted up to June 2025 in nine of the 13 communities; the four other communities and later months were not sampled. For own use, 100 items were labeled without sight of the model's answer. A second model (Claude Opus 5.5), acting as an independent judge, labeled all 100 and the author labeled 48 of them; we used the author's label for those 48 and the second model's for the other 52. On the 42 items that both labeled decisively, they agreed on 40. Four items labeled ``cannot tell'' were excluded. Against these labels the classifier had a sensitivity of 84\% (48/57), a specificity of 92\% (36/39) and a positive predictive value of 94\% (48/51). The authors of the prompt reported a sensitivity of 86\% and a specificity of 96\% with their model.
+
+For the weight and time fields, \judgeItems{} items were first assessed by the second model: \judgeResult. The author then checked by hand \handItems{} of the \handPool{} items in which the model had recorded a time on treatment or a weight, taken in random order and without sight of the second model's marks. \handResult{} \handJudge{} The difference concerned a loss that the author of the post gave for the first month only, which the second model did not accept as a total.
+
+\subsection{Analysis}
+
+\emph{Weight loss by time on treatment.} We used items naming semaglutide or tirzepatide with a percentage lost between $-10$\% and 60\%, a time on treatment between 1 and 106 weeks, and a loss not counted from before the first dose. Each person contributed their most recent item in each month of treatment. Monthly medians and interquartile ranges were set against the mean change in the registration trials for people without diabetes, STEP~1 \cite{step1} and SURMOUNT-1 \cite{surmount1}. We used the trial means among participants who remained on treatment, which are higher than the means that also count participants who stopped: semaglutide 2.4~mg in STEP~1, and the average of the 5, 10 and 15~mg groups in SURMOUNT-1. Trial values between baseline and the final visit were read from the published figures. We report the median because self-reported figures include occasional extreme values; the mean is given alongside it in Table~\ref{tab:pace} and differed from the median by at most \meanMedianMaxGap{} percentage points in any month shown.
+
+\emph{Subgroups.} Median loss at 6 and 12 months was tabulated by starting weight, sex, age and diabetes status, in the sample that includes start weights found elsewhere. For this table only, sex, age and diabetes status were taken from the item or, when the item did not state them, from another item by the same author: sex only when all of the author's statements agreed, diabetes as present when any item stated it, and age from the nearest-dated item, moved by the whole years between the two. Cells with fewer than 20 people are not reported.
+
+\emph{Comparison of medications.} With one row per person (most recent item), we compared tirzepatide and semaglutide on mean percentage lost and on the shares reaching 10\%, 15\%, 20\% and 25\%, in the sample that includes start weights found elsewhere, using inverse-probability weighting on time on treatment (12 bands), age, sex, body-mass index, start weight and diabetes status as stated in that item, a missing value forming its own category. As a check, the same method was applied to posters who stated type 2 diabetes against those who stated they had none, with medication added to the weighting; trials find smaller losses in people with diabetes. Intervals are 2.5th to 97.5th percentiles of 200 bootstrap resamples. Results were set against SURMOUNT-5 \cite{surmount5}, which compared the highest dose each participant tolerated and reports means for all participants as assigned, including those who stopped.
+
+\subsection{Ethics}
+
+The study used only posts and comments that were publicly available. We had no interaction with the people who wrote them, collected no private information, and publish no usernames or post text; all results are reported as totals. Because the data were already openly available and no individual can be identified from the results, review by an ethics committee was not sought.
+
+\section{Results}
+
+\subsection{Sample}
+
+Table~\ref{tab:funnel} shows the flow of items. The rule filter retained \keptShareAll\% of downloaded rows (\keptAll{}); the largest exclusion was items whose text did not name a medication (\noDrugShareAll\% of rows; \noDrugMedShare\% of rows in the medication communities and \noDrugGenShare\% in the general ones). The classifier labeled \ownShareAll\% of the items it classified as own use, giving \ownAll{} items from \ownUsersAll{} people. Of \paceCandidates{} own-use items whose figures referred to semaglutide or tirzepatide, \paceBoth{} gave both a time on treatment and a percentage lost. After excluding \paceDropBefore{} in which the loss was counted from before the first dose and \paceDropRange{} outside the plausible ranges, \pacePosts{} items from \pacePeople{} people remained (\paceSemaPeople{} semaglutide, \paceTirzPeople{} tirzepatide; \paceBothDrugs{} reported on both).
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Flow of posts and comments.}\label{tab:funnel}
+\begin{tabular}{lr}
+\toprule
+ & Count \\
+\midrule
+Downloaded, in the study communities & \downloadedAll \\
+Passed the rule filter & \keptAll \\
+Own use (model) & \ownAll \\
+Figures refer to semaglutide or tirzepatide & \paceCandidates \\
+State a time on treatment and a percentage lost & \paceBoth \\
+Analyzed & \pacePosts \\
+\addlinespace People analyzed & \pacePeople \\
+People analyzed, with start weights found elsewhere & \pacePeopleExt \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Reported weight loss by time on treatment}
+
+Median reported loss exceeded the trial mean at every month (Figure~\ref{fig:pace}, Table~\ref{tab:pace}). For semaglutide the medians at 3, 6 and 12 months were \paceSemaThree\%, \paceSemaSix\% and \paceSemaTwelve\%, against trial means of \trialSemaThree\%, \trialSemaSix\% and \trialSemaTwelve\%; for tirzepatide they were \paceTirzThree\%, \paceTirzSix\% and \paceTirzTwelve\%, against \trialTirzThree\%, \trialTirzSix\% and \trialTirzTwelve\%. At 12 months, \aboveSemaTwelve\% of semaglutide posters and \aboveTirzTwelve\% of tirzepatide posters were above the trial mean, and \underFiveSema\% and \underFiveTirz\% reported a loss below 5\%. Adding start weights from elsewhere raised the sample to \pacePostsExt{} items from \pacePeopleExt{} people and changed the 12-month medians to \paceExtSemaTwelve\% and \paceExtTirzTwelve\%.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1, horizontal sep=1.4cm}, width=0.5\textwidth, height=0.42\textwidth, xmin=0, xmax=24, ymin=0, ymax=45, xlabel={Months on treatment}, ylabel={Body weight lost (\%)}, grid=major, grid style={gray!20}, xtick={0,6,12,18,24}, title style={font=\small\bfseries}]
+\input{generated/fig-pace}
+\end{groupplot}
+\end{tikzpicture}
+\caption{Reported weight loss by months on treatment. Solid line: median among posters; band: interquartile range; dashed line: mean in STEP~1 (semaglutide) and SURMOUNT-1 (tirzepatide).}\label{fig:pace}
+\end{figure}
+
+Most of the distribution of reported loss at 12 months lay above the trial mean for both medications (Figure~\ref{fig:dist}).
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1, horizontal sep=1.4cm}, width=0.5\textwidth, height=0.42\textwidth, xmin=-5, xmax=55, ymin=0, ymax=18.5, xlabel={Body weight lost at 12 months (\%)}, ylabel={Share of people (\%)}, ymajorgrids, grid style={gray!20}, xtick={0,10,20,30,40,50}, title style={font=\small\bfseries}]
+\input{generated/fig-dist}
+\end{groupplot}
+\end{tikzpicture}
+\caption{Distribution of the percentage of body weight lost reported by people posting at 12 months on treatment. Each bar is 2.5 percentage points wide; values beyond the axis are counted in the end bars. Solid line: median among people posting; dashed line: mean in STEP~1 (semaglutide) and SURMOUNT-1 (tirzepatide).}\label{fig:dist}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Percentage of body weight lost reported by posters, by months on treatment, and the registration-trial mean. ``Extended'' adds items whose start weight was found elsewhere. A person is counted in each month in which they posted; \oneMonthShare\% of people (in the extended sample) appear in one month only, so the rows are largely different people and not the same people followed over time.}\label{tab:pace}
+\begin{tabular}{rlrrrrrrr}
+\toprule
+Month & Medication & People & Median & Mean & IQR & Trial mean & \% above trial & Extended median \\
+\midrule
+\tinput{generated/table-pace.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Median reported loss was above the trial mean in every subgroup with enough people (Supplement, Table~\ref{tab:sub} and Figure~\ref{fig:sub}). Starting weight was known for \subStart{} of \pacePeopleExt{} people, sex for \subSex{}, age for \subAge{} and diabetes status for \subDiabetes{}.
+
+\FloatBarrier
+\subsection{Comparison of tirzepatide and semaglutide}
+
+Across \cmpPeople{} people with one row each, tirzepatide posters reported a weighted mean loss \cmpAllGap{} percentage points greater than semaglutide posters. The difference grew with time on treatment: among \cmpLongTirz{} tirzepatide and \cmpLongSema{} semaglutide posters at 12 to 24 months it was \cmpLongGap{} points (\cmpLongLow{} to \cmpLongHigh), against 6.5 points (4.9 to 8.1) at 72 weeks in SURMOUNT-5 (Figure~\ref{fig:gap}, right).
+
+The shares of people reaching a given loss did not agree with the trial in the same way (Figure~\ref{fig:gap}, left; Supplement, Table~\ref{tab:cmp}). The shares themselves were far higher among posters than in the trial for both medications. As a result, the difference between the medications depended on the threshold: at 10\% and 15\%, which almost all posters had passed, it was much smaller than in the trial; it grew as the threshold rose, and at 25\% it exceeded the trial difference. A difference in such shares is largest where the threshold falls in the middle of the distribution, which is near 15\% for trial participants and higher for posters.
+
+As a check on the method, posters stating type 2 diabetes reported slightly more loss than those stating none before adjustment ($\tTwoDRaw$ points) and less after it ($\tTwoDAdj$; $\tTwoDLow$ to $\tTwoDHigh$), the direction found in trials.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1, horizontal sep=2.2cm}, width=0.5\textwidth, height=0.36\textwidth, xmajorgrids, grid style={gray!20}, ytick style={draw=none}, title style={font=\small\bfseries}, xlabel style={font=\footnotesize}]
+\input{generated/fig-gap}
+\end{groupplot}
+\end{tikzpicture}\\[4pt]
+\pgfplotslegendfromname{gapleg}
+\caption{Tirzepatide minus semaglutide. Circles: posters 12 to 24 months into treatment, inverse-probability weighted, with bootstrap intervals. Diamonds: SURMOUNT-5 at 72 weeks. Left: difference in the share of people reaching each loss. Right: difference in mean percentage of body weight lost.}\label{fig:gap}
+\end{figure}
+
+\FloatBarrier
+\section{Discussion}
+
+Two findings follow. First, people who post their results report much more weight loss than trial participants achieved at the same point in treatment, and almost none report a poor response. We do not interpret this as greater effectiveness outside trials. A trial reports every participant who remains on treatment; a post is written by choice, and people with good results are more likely to share figures. The practical consequence is for readers of these communities: a person at the trial mean at three months is below about three quarters of the figures they will see.
+
+Second, despite this inflation of levels, the difference in mean weight loss between tirzepatide and semaglutide among long-term posters was close to the head-to-head trial difference and to the 6.9 points found at 12 months in a health-record cohort \cite{rodriguez2024}. This agrees with earlier evidence that such data can recover relative effects \cite{dhawan2024}, and adds a caution for such comparisons: because posters' results are shifted upward, the share reaching a threshold gives a difference that depends on where the threshold is set, and the mean is the more reliable outcome.
+
+\subsection{Limitations}
+
+All figures are self-reported and unverified, and describe people who chose to post; the results cannot be read as the expected course of treatment. The inclusion rule requires the medication to be named in the text, which excludes most items in medication-named communities. Extraction was automated, and the step that records time and weight was checked by a second model and, on a sample of \handItems{} items, by the author alone rather than by independent raters. Covariates such as age, sex and diabetes status were stated in a minority of items and were not imputed, so the adjustment in the medication comparison rests mainly on time on treatment. Trial comparators enrolled people without diabetes on the dosing schedules of each trial, whereas posters are a mixture of indications, doses and products. The monthly comparison uses trial means among participants on treatment, and the medication comparison a trial mean for all participants as assigned. Trial values at intermediate months were read from published figures.
+
+\section*{Declarations}
+
+\textbf{Competing interests.} The author is the founder of GLP AI, which develops a mobile application for people taking GLP-1 medications. GLP AI does not sell or prescribe medication. \textbf{Funding.} The work was funded by GLP AI. \textbf{Data availability.} All data used in this study are publicly available from Reddit, and were obtained from the Arctic Shift archive. The collected posts, their text and usernames are not shared. The analysis code, the prompts and the aggregate results behind every table and figure are available at \url{https://github.com/glpai/glp1-reported-weight-loss}. \textbf{Use of language models.} Classification and extraction used Claude Haiku 5.5 and validation used Claude Opus 5.5 (Anthropic); a language model also assisted with analysis code and drafting. \textbf{Author contributions.} K.G. conceived the study, carried out the analysis and wrote the manuscript.
+
+\begin{thebibliography}{9}\small
+\bibitem{step1} Wilding JPH, Batterham RL, Calanna S, et al. Once-weekly semaglutide in adults with overweight or obesity. \emph{N Engl J Med}. 2021;384:989--1002. doi:10.1056/NEJMoa2032183.
+\bibitem{surmount1} Jastreboff AM, Aronne LJ, Ahmad NN, et al. Tirzepatide once weekly for the treatment of obesity. \emph{N Engl J Med}. 2022;387:205--216. doi:10.1056/NEJMoa2206038.
+\bibitem{sehgal2026} Sehgal NKR, Tronieri JS, Ungar L, Guntuku SC. Self-reported side effects of semaglutide and tirzepatide in online communities. \emph{Nature Health}. 2026. doi:10.1038/s44360-026-00108-y.
+\bibitem{dhawan2024} Dhawan N, Cotta L, Ullrich K, Krishnan RG, Maddison CJ. End-to-end causal effect estimation from unstructured natural language data. \emph{Advances in Neural Information Processing Systems}. 2024.
+\bibitem{surmount5} Aronne LJ, Horn DB, le Roux CW, et al. Tirzepatide as compared with semaglutide for the treatment of obesity. \emph{N Engl J Med}. 2025;393:26--36. doi:10.1056/NEJMoa2416394.
+\bibitem{baumgartner2020} Baumgartner J, Zannettou S, Keegan B, Squire M, Blackburn J. The Pushshift Reddit dataset. \emph{Proceedings of the International AAAI Conference on Web and Social Media}. 2020.
+\bibitem{rodriguez2024} Rodriguez PJ, Goodwin Cartwright BM, Gratzl S, et al. Semaglutide vs tirzepatide for weight loss in adults with overweight or obesity. \emph{JAMA Intern Med}. 2024;184:1056--1064. doi:10.1001/jamainternmed.2024.2525.
+\end{thebibliography}
+
+\clearpage
+\appendix
+\section*{Supplement}
+\setcounter{section}{0}\renewcommand{\thesection}{S\arabic{section}}
+
+\section{Communities included}
+
+\begin{flushleft}
+\emph{Communities for these medications:} r/Mounjaro, r/Ozempic, r/Semaglutide, r/Zepbound, r/WegovyWeightLoss, r/tirzepatidecompound, r/glp1.\\[4pt]
+\emph{General weight-loss communities:} r/fasting, r/intermittentfasting, r/keto, r/loseit, r/SuperMorbidlyObese, r/PlusSize.
+\end{flushleft}
+
+\section{Prompt for time on treatment and weight}
+\VerbatimInput[fontsize=\scriptsize, breaklines=true, frame=single]{generated/prompt-numbers.txt}
+
+\clearpage
+\section{Reported weight loss in subgroups}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Median percentage of body weight lost reported at 6 and 12 months on treatment, by subgroup. A person is in a subgroup only if they stated the characteristic in one of their items. Trial means for comparison: semaglutide \trialSemaSix\% and \trialSemaTwelve\%; tirzepatide \trialTirzSix\% and \trialTirzTwelve\%. These are from trials in people without diabetes.}\label{tab:sub}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{4}{c}{Semaglutide} & \multicolumn{4}{c}{Tirzepatide} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+ & \multicolumn{2}{c}{6 months} & \multicolumn{2}{c}{12 months} & \multicolumn{2}{c}{6 months} & \multicolumn{2}{c}{12 months} \\
+ & People & Median & People & Median & People & Median & People & Median \\
+\midrule
+\tinput{generated/table-subgroups.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\input{generated/fig-subgroups}
+\end{tikzpicture}
+\caption{Median (dot) and interquartile range (bar) of the percentage of body weight lost reported at 12 months, by subgroup, in the sample that includes start weights found elsewhere. Dashed lines: trial means, from trials in people without diabetes.}\label{fig:sub}
+\end{figure}
+
+\FloatBarrier
+
+\section{Comparison of medications: shares reaching each loss}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Tirzepatide against semaglutide. The Tirz.\ and Sema.\ columns for posters are unweighted; the differences are inverse-probability weighted, in percentage points, with bootstrap intervals. SURMOUNT-5 values are from the published trial report \cite{surmount5}.}\label{tab:cmp}
+\begin{tabular}{lcrrcrrr}
+\toprule
+ & All posters & \multicolumn{3}{c}{Posters at 12--24 months} & \multicolumn{3}{c}{SURMOUNT-5, 72 weeks} \\
+\cmidrule(lr){2-2}\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Outcome & Difference & Tirz. & Sema. & Difference & Tirz. & Sema. & Diff. \\
+\midrule
+\tinput{generated/table-compare.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

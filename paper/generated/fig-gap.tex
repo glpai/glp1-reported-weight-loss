@@ -1,0 +1,7 @@
+\nextgroupplot[title={Share of people reaching each loss}, xlabel={Tirzepatide minus semaglutide (percentage points)}, xmin=0, xmax=28, ymin=0.4, ymax=4.6, ytick={1,2,3,4}, yticklabels={{$\geq$25\%},{$\geq$20\%},{$\geq$15\%},{$\geq$10\%}}, legend to name=gapleg, legend columns=2, legend style={font=\footnotesize, draw=none, /tikz/every even column/.append style={column sep=10pt}}]
+\addplot[only marks, mark=*, mark size=2.6pt, black, error bars/.cd, x dir=both, x explicit, error bar style={thick}] coordinates {(3.0,4) += (0.9,0) -= (1.1,0) (6.9,3) += (1.3,0) -= (1.5,0) (13.6,2) += (2.1,0) -= (2.1,0) (20.0,1) += (2.4,0) -= (2.7,0)};
+\addplot[only marks, mark=diamond, mark size=4pt, thick, black!55] coordinates {(21.1,4) (24.5,3) (21.1,2) (15.5,1)};
+\legend{Posters at 12--24 months (95\% interval), SURMOUNT-5 at 72 weeks}
+\nextgroupplot[title={Mean body weight lost}, xlabel={Tirzepatide minus semaglutide (points of body weight)}, xmin=0, xmax=10, ymin=0.4, ymax=1.6, ytick={1}, yticklabels={Mean}]
+\addplot[only marks, mark=*, mark size=2.6pt, black, error bars/.cd, x dir=both, x explicit, error bar style={thick}] coordinates {(4.9,1) += (0.5,0) -= (0.5,0)};
+\addplot[only marks, mark=diamond, mark size=4pt, thick, black!55] coordinates {(6.5,1)};

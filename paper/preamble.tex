@@ -1,0 +1,39 @@
+% Shared preamble of the manuscripts. Every number, table body and figure series is in generated/, written by scripts/paper-build.py.
+% Do not type a result into this file: add it to the generator and use its macro.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{tgtermes}
+\usepackage[scale=0.92]{tgheros}
+\usepackage{inconsolata}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{placeins}
+\usepackage{pgfplots}
+\usepackage{fvextra}
+\usepackage[hidelinks]{hyperref}
+\pgfplotsset{compat=1.17}
+\usepgfplotslibrary{groupplots,fillbetween}
+\definecolor{colA}{HTML}{257DE0}
+\definecolor{colB}{HTML}{F47230}
+\captionsetup{font=small,labelfont=bf}
+\newcommand{\pending}[1]{\textcolor{red}{[#1]}}
+\input{generated/numbers}
+\makeatletter\newcommand{\tinput}[1]{\@@input #1 }\makeatother % \input is not expandable, which breaks a rule that follows it inside a table
+\linespread{1.06}
+% Title block: a heavy rule, the title, a light rule, then the author.
+\newcommand{\paperhead}[2]{%
+  \begin{center}
+  \rule{\textwidth}{2.2pt}\\[12pt]
+  {\LARGE\bfseries #1\par}
+  \vspace{9pt}\rule{\textwidth}{0.6pt}\\[20pt]
+  {\large\bfseries Kishan Gupta}\\[2pt]
+  GLP AI\\[1pt]
+  {\ttfamily\small kishan@glpai.app}\\[14pt]
+  {\small #2}
+  \end{center}\vspace{4pt}}
+\renewcommand{\abstractname}{\large Abstract}
+
