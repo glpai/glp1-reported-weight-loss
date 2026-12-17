@@ -3,7 +3,7 @@
 Code, prompts and aggregate results for the preprint:
 
 > Gupta K. *Faster than the clinical trials: self-reported weight loss on semaglutide and tirzepatide, drawn from 23 million posts
-> and comments in online communities.* Preprint, not peer reviewed. 2026.
+> and comments in online communities.* Preprint, not peer reviewed. SSRN; 2026. https://doi.org/10.2139/ssrn.7828018
 
 The study collected posts and comments from 13 Reddit communities (May 2019 to October 2026), identified those in which authors
 described their own use of semaglutide or tirzepatide, extracted time on treatment and weight figures with a language model, and
